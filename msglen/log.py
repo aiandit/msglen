@@ -1,6 +1,6 @@
 import time
 import asyncio
-import sys
+
 
 class Logger:
 
@@ -68,8 +68,10 @@ logger.sethandler(printmsg)
 def log(*msg):
     logger.log(*msg)
 
+
 def start():
     return logger.start()
+
 
 def close():
     logger.close()
