@@ -20,14 +20,20 @@ class Logger:
         self.closed = True
         self.event.set()
 
+    async def close_loop(self):
+        self.close()
+        await self.task
+        self.task = None
+
     def start(self):
-        if self.task is None:
-            self.task = asyncio.create_task(self.loop())
+        self.closed = False
+        self.event = asyncio.Event()
+        self.task = asyncio.create_task(self.loop())
         return self.task
 
     def log(self, *msg):
         tst = time.time() - self.t0
-        self.lines += [(tst, list(msg))]
+        self.lines += [(tst, msg)]
         self.event.set()
 
     def sethandler(self, handle):
@@ -75,3 +81,7 @@ def start():
 
 def close():
     logger.close()
+
+
+async def close_loop():
+    await logger.close_loop()
