@@ -283,7 +283,6 @@ async def adoit(args=None):
     if args.verbose:
         log.log('msgl command exit')
     log.close()
-    await log.start()
 
 
 async def arun(args=None):
