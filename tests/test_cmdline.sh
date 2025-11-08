@@ -29,6 +29,7 @@ test_wrap_unwrap_lines1() {
 }
 
 test_wrap_unwrap_lines2() {
+    # force failure in unwraplines process (unknown option -g)
     (echo "a"; echo "b"; sleep 1; echo "a"; echo "b"; ) |\
         $MSGL wraplines --param name=value a=1 -s 232323=2323 -p msgd | $MSGL unwraplines -g
     assertEquals "2" "$?"

@@ -1,2 +1,2 @@
-__version__ = '25.5'
-__commit__ = "213848"
+__version__ = '25.11'
+__commit__ = ""
