@@ -1,3 +1,12 @@
+msglen (25.11-1) unstable; urgency=medium
+
+  * Better exception handling
+  * Add async close_loop method/function
+  * Using git clean filter
+  * To not restart log at end of program
+
+ -- Johannes Willkomm <johannes.willkomm@googlemail.com>  Sat, 08 Nov 2025 09:58:43 +0100
+
 msglen (25.5-1) unstable; urgency=medium
 
   * Simplify CLI tool
