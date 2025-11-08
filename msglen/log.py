@@ -1,6 +1,6 @@
 import time
 import asyncio
-import sys
+
 
 class Logger:
 
@@ -49,9 +49,15 @@ class Logger:
             else:
                 try:
                     self.handler(self.lines[0])
-                    self.lines = self.lines[1:]
-                except BlockingIOError as ex:
+                except BlockingIOError:
                     await asyncio.sleep(1e-1)
+                except BaseException as ex:
+                    try:
+                        print(f'log error: handler raised {ex}')
+                    except:
+                        pass
+                finally:
+                    self.lines = self.lines[1:]
 
 
 def printmsg(msg_):
