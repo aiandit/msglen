@@ -1,3 +1,9 @@
+msglen (25.11.3-1) unstable; urgency=medium
+
+  * New version 22.11.3
+
+ -- Johannes Willkomm <johannes.willkomm@googlemail.com>  Tue, 18 Nov 2025 21:40:33 +0100
+
 msglen (25.11.2-2) unstable; urgency=medium
 
   * Bump pkg version
