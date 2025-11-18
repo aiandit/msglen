@@ -22,8 +22,9 @@ class Logger:
 
     async def close_loop(self):
         self.close()
-        await self.task
-        self.task = None
+        if self.task is not None:
+            await self.task
+            self.task = None
 
     def start(self):
         self.closed = False
