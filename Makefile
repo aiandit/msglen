@@ -44,10 +44,10 @@ dist:
 	python -m build .
 
 PIP ?= pip
-install-local:
+install install-local:
 	$(PIP) install .
 
-install install-dist:
+install-dist:
 	$(PIP) install -I $(shell ls -1rt dist/*.whl | tail -n 1)
 
 venv = /var/lib/venvs/test
